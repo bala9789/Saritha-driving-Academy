@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-red: #e11d2a;
+    --brand-black: #0a0a0a;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white text-brand-black font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background-color: var(--brand-red);
+    color: white;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-brand-red text-white shadow-brand hover:bg-brand-redDark focus-visible:ring-brand-red;
+  }
+  .btn-secondary {
+    @apply btn bg-brand-black text-white hover:bg-brand-smoke;
+  }
+  .btn-outline {
+    @apply btn border-2 border-brand-black text-brand-black hover:bg-brand-black hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn text-brand-black hover:bg-brand-cream;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-brand-red/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-red;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .h-eyebrow {
+    @apply mb-3 inline-block text-sm font-bold uppercase tracking-[0.2em] text-brand-red;
+  }
+  .h-display {
+    @apply text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl;
+  }
+  .prose-brand p {
+    @apply mb-4 leading-relaxed text-slate-700;
+  }
+  .prose-brand h2 {
+    @apply mt-10 mb-4 text-2xl font-bold text-brand-black;
+  }
+  .prose-brand h3 {
+    @apply mt-8 mb-3 text-xl font-semibold text-brand-black;
+  }
+  .prose-brand ul {
+    @apply mb-4 list-disc space-y-1 pl-6 text-slate-700;
+  }
+}
